@@ -179,6 +179,32 @@ The order is mandatory: finish the standalone DH Sentinel product first, then in
 7. **Digital Hanif integration:** after standalone completion and Founder approval, add the verified Sentinel service contract to Digital Hanif registration, login, session-risk and protected account-change flows. Verify private routes, service identities, failure policy and end-to-end security independently.
 8. **Production rollout:** require explicit Founder approval after the standalone and integration gates both pass, with monitoring, customer terms, incident ownership and rollback ready.
 
+
+## Founder-approved security expansion
+
+These requirements extend the standalone product. P0 is required before launch. P1 and P2 are phased releases.
+
+| Priority | Capability | Acceptance outcome |
+| --- | --- | --- |
+| P0 | Account takeover detection | Correlate authenticated account events, suspicious access and recovery changes; provide revocation and review. |
+| P0 | Session hijacking detection | Recognize unexpected session/device/network transitions, enforce replay protection, revoke sessions and require step-up as appropriate. |
+| P0 | Impossible travel detection | Compare timestamped approximate locations with uncertainty and VPN/mobile-network effects; challenge suspicious transitions. |
+| P0 | Stolen credential detection | Check compromised credentials with a privacy-preserving approved source; never transmit plaintext passwords or complete password hashes to external services. |
+| P0 | Device trust score | Explainable, versioned risk rules, with unknown evidence and cryptographic assurance represented separately. |
+| P0 | Adaptive MFA | Require action-bound step-up for elevated risk, with accessible recovery. |
+| P0 | API abuse and replay protection | Scoped service authentication, signed request binding, expiry, atomic replay prevention, quotas and audit events. |
+| P0 | Tamper-evident audit logs | Append-only authorized records, integrity verification, independent protected checkpoints, rotation and retention. |
+| P1 | Behavioral anomaly detection | Purpose-limited security event correlation, confidence and reason codes; no unrestricted AI enforcement. |
+| P1 | IP, ASN and country allow/block lists | Versioned tenant policies, IPv4/IPv6, CIDR validation, explicit precedence and recovery. |
+| P1 | Disposable email detection | Maintain a replaceable domain classification source, reviewed false positives and configurable policy. |
+| P1 | TLS fingerprinting (JA4) | Collect at the authorized edge that actually terminates client TLS; bind provenance, minimize retention and respect licensing. |
+| P1 | Security incident management | Tenant-scoped incident timelines, assignment, status, severity, response actions and audit. |
+| P1 | Threat intelligence integration | Replaceable approved feeds with provenance, freshness, confidence and outage handling. |
+| P1 | Security webhooks and alerts | Signed tenant-scoped events, safe destinations, replay protection, retries and delivery history; realtime dashboard via WebSocket. |
+| P2 | SIEM integration | Tenant-scoped, authenticated exports with data minimization, documented schema and delivery health. |
+
+No additional paid provider is selected. Implement the features in isolated Sentinel development before Digital Hanif website integration. A signal alone cannot establish identity. Each launch feature requires runtime integration and independent security acceptance.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
