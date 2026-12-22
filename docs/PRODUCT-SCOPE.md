@@ -3,6 +3,7 @@
 **Status:** Product scope and requirements  
 **Owner:** Digital Hanif  
 **Repository:** `digitalhanif/sentinel`  
+**Product/security architecture:** Approved scope  
 **Runtime, pricing and production integrations:** Not yet specified or verified
 
 Sentinel is a commercial, paid security service managed centrally through Digital Hanif Super Admin. Customers can purchase Sentinel from the Digital Hanif user dashboard, then manage their subscription, protected applications, security preferences and account events there. The same Sentinel security capability is intended to protect the Digital Hanif user dashboard and its account flows. Product billing, subscription terms, exact plan features and rollout dates require separate approval.
@@ -58,7 +59,7 @@ Sentinel must not become a single point of silent bypass. Define explicit outcom
 
 ## Technology baseline and integration boundaries
 
-This section derives from the approved DigitalHanif.com Dashboard V1 architecture and the existing FCC service inventory. It records the reusable baseline and distinguishes it from choices that still need an implementation decision. It does not claim that Sentinel is deployed.
+This section derives from the approved DigitalHanif.com Dashboard V1 architecture, the recovered DH Sentinel P0 security architecture approved on 9 December 2026, and the existing FCC service inventory. It distinguishes locked technology direction from integrations that are still pending verification. It does not claim that Sentinel is deployed.
 
 | Area | Technology or contract | Status |
 | --- | --- | --- |
@@ -75,13 +76,38 @@ This section derives from the approved DigitalHanif.com Dashboard V1 architectur
 | Abuse and network reputation | Server-side signals for IP reputation, VPN/proxy/hosting-network classification and rate controls | Functional need approved; provider and implementation choices pending |
 | Subscription and billing | Server-verified purchase and entitlement flow surfaced in the Digital Hanif dashboard | Paid product approved; payment provider and plan details pending |
 
+### Recovered P0 security architecture (9 December 2026)
+
+The following architecture was approved/locked as product direction. “Locked” records intended use; it does not mean the component is deployed, integrated or security-verified.
+
+| Component | Approved purpose | Current implementation status |
+| --- | --- | --- |
+| FingerprintJS v5+ | Browser/device fingerprint as a privacy-conscious recognition and risk signal | Integration unverified; never use as authentication by itself |
+| Authelia | Reuse for SSO, MFA, authentication and access-control integration, including WebAuthn/passkeys where suitable | FCC image availability was recorded; Sentinel integration and fit with the central Digital Hanif identity contract remain unverified |
+| WireGuard | Encrypted private network for restricted service communication | Existing FCC interfaces are not a Sentinel peer; dedicated Sentinel routes/identities remain pending |
+| nftables | Host firewall and traffic isolation | Existing FCC rules do not prove Sentinel policy; exact service allowlists and validation remain pending |
+| Caddy | TLS and reverse-proxy ingress | Existing Caddy is the ecosystem baseline; Sentinel routes and mTLS remain pending |
+| PostgreSQL | Device registry, users, sessions, policies and audit records | Ecosystem database baseline; Sentinel database boundary, roles and migrations remain pending |
+| n8n | Governed security automation/workflow orchestration | FCC has n8n; Sentinel workflows and boundaries are pending. It is not Sentinel customer identity or Super Admin |
+| YubiKey; FIDO2/WebAuthn | Optional hardware security keys, passkeys and phishing-resistant authentication | Integration and supported-device testing pending |
+| TPM 2.0 | Hardware-backed keys and device attestation on supported devices | Pending; browser-only access cannot provide complete BIOS, motherboard, serial-number or TPM measurements |
+| Cloudflare Turnstile | Public browser-flow challenge with server-side verification | Approved in this scope; production site keys and exact verification contract pending |
+
+The architecture also calls for hardware/firmware identity signals, cryptographically verifiable device identity and supported-device attestation, continuous session validation, access revocation, Zero Trust checks on sensitive access, deterministic policy decisions, admin step-up security, and fail-closed outcomes when a required verification cannot be established. Continuous admin checks were proposed at 15–30 second intervals; do not implement browser polling for this. Use authenticated event-driven checks and define session/step-up semantics in the protocol.
+
+Cryptographic direction recorded in the recovered P0 scope: Argon2id for password hashing; AES-256-GCM for authenticated encryption; SHA-512 only where an appropriate hash is required; HMAC-SHA-512 for message integrity/authentication; public-key cryptography for device identity; and TLS for transport. Key derivation, key storage/rotation, protocol details and cryptographic review are implementation gates; do not invent a custom cryptographic protocol.
+
+Browser fingerprints can be spoofed and must remain one risk input among several. Complete firmware/hardware measurements and TPM attestation need a supported native device component and attestation mechanism; a normal web page cannot read those hardware values directly. Device data must be minimized, purpose-bound, access-controlled, retention-limited and excluded from unrelated profiling or model training.
+
+Open-source-first, build-once/reuse, no mandatory paid APIs, no vendor lock-in, customer-owned infrastructure, deterministic security decisions, privacy-conscious identification and mandatory regression/governance checks are mandatory design policies. The FCC was identified as the first internal implementation environment; production or customer availability is not implied.
+
 ### Technology rules
 
 - PostgreSQL is the only relational database. SQLite is prohibited in development, testing and production.
 - The browser never receives database, Valkey, OpenSearch or provider credentials. It cannot submit a trusted Sentinel decision or self-assign a tenant, role or entitlement.
 - Authentication remains the responsibility of the approved identity layer. Sentinel supplies risk and policy decisions and cannot silently authenticate a user or replace normal authorization.
 - Valkey is not the durable source for balances, policies, entitlements or event history. OpenSearch is an index and must not weaken the authoritative tenant check.
-- Browser fingerprint implementation, IP reputation vendor, proxy/VPN classification source, billing provider, secret-store product and Sentinel service deployment shape are not selected yet. Do not add vendor-specific code or public availability claims until reviewed.
+- The recovered P0 architecture names FingerprintJS v5+, Authelia, WireGuard, nftables, Caddy, PostgreSQL, n8n, YubiKey/FIDO2-WebAuthn and TPM 2.0 as selected or proposed components. Their exact integration contracts, current versions, deployment and verification remain pending. No paid IP reputation/VPN classification API is approved; use no mandatory paid third-party API and avoid vendor lock-in. Billing provider, secret-store product and Sentinel service deployment shape remain unselected.
 - FCC Paperclip is the internal workforce and governance project. It is not Sentinel’s customer identity system or the Digital Hanif product Super Admin runtime.
 
 Reference architecture records: [Dashboard V1 checkpoint](https://github.com/digitalhanif/digitalhanif.com/blob/digitalhanif-v2/design-references/orbit-05/dashboard-v1/README.md), [FCC ecosystem coordination policy](https://github.com/digitalhanif/founder-command-center/blob/main/docs/ECOSYSTEM-COORDINATION-POLICY.md), [FCC project registry](https://github.com/digitalhanif/founder-command-center/blob/main/organization/projects.json).
@@ -146,7 +172,8 @@ Store only data necessary for the stated security purpose. Define event schemas,
 
 - Final plan names, prices, quotas, billing provider and regional availability.
 - Which Digital Hanif services Sentinel protects in each rollout phase.
-- Provider choices and exact integration contracts for challenge, IP reputation and device-risk signals.
+- Exact integration contracts, compatibility and licensing review for the recovered P0 components; no paid IP reputation/VPN classification API is approved.
+- IP reputation and VPN/proxy/hosting classification source that satisfies the no-mandatory-paid-API and no-vendor-lock-in policies.
 - Data retention periods and precise fingerprint/IP fields.
 - Tenant policy boundaries and the appeal/support process.
 - Availability targets and outage behaviour for each check.
