@@ -229,6 +229,21 @@ No additional paid provider is selected. Implement the features in isolated Sent
 
 Reuse existing PostgreSQL, Valkey, OpenSearch, WireGuard, nftables, Authelia, Caddy, n8n, FingerprintJS and Cloudflare Turnstile. Use the existing IP-API Pro subscription for network enrichment. Candidate integrations for the expanded product: SimpleWebAuthn (passkeys), TPM2-Tools or Keylime (native attestation), Zeek and Suricata (authorized network monitoring), Trivy and OWASP ZAP (vulnerability assessment), MISP and abuse.ch feeds (threat intelligence). Maintain replaceable adapters. Verify compatibility, current license, commercial SaaS use, feed terms, data handling and redistribution requirements before activating each candidate. No additional paid subscription or live infrastructure change is authorized by this scope. Proprietary policy, device/session intelligence, product dashboards and incident orchestration remain Sentinel components.
 
+## Founder-approved P0 network privacy and cryptographic security
+
+High-assurance security is defined by verifiable controls and independent acceptance, without implying military certification.
+
+- Require TLS 1.3 for supported external and internal service routes; validate certificate chains, names and expiry, and use mutual TLS for privileged service identities. Reject insecure downgrades.
+- Keep private cross-host communication on dedicated WireGuard peers with narrow routes and application-layer authorization. Enforce default-deny ingress and egress, IPv4/IPv6 parity, least privilege and network segmentation.
+- Support authenticated encrypted DNS (DoH/DoT) where managed clients or infrastructure support it. Configure trusted resolvers, fail behavior and DNS monitoring boundaries; ISP-visible destination/timing metadata may still exist.
+- Protect sensitive stored records using authenticated encryption (AES-256-GCM), unique nonces and authenticated tenant/record context. Keep encryption keys separate from data using versioned managed keys; apply envelope encryption, rotation, backup and recovery procedures.
+- Use Argon2id for password storage, cryptographically secure random tokens, established signing and proof-of-possession protocols, short-lived credentials, replay resistance, and constant-time secret comparison where appropriate.
+- Enforce cryptographic device-bound session protection, WebAuthn verification and supported TPM-backed attestation. Define platform assurance and recovery explicitly.
+- Protect key material through least privilege, dedicated service identities, audited access, revocation, rotation, and supported hardware-backed key storage for high-assurance deployments.
+- Maintain algorithm agility, cryptographic inventory, published configuration baselines and dependency updates. Use maintained libraries and independently reviewed protocols. Evaluate standards-based post-quantum migration as a separate compatibility phase.
+- Require tamper-evident audit checkpoints, restricted log access, encrypted backups, restore tests, certificate/key expiry alerts, and independent validation of transport, identity, key lifecycle and tenant isolation.
+- Do not claim traffic anonymity, immunity to compromise, or formal military/FIPS certification without applicable independent certification and evidence. 
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
