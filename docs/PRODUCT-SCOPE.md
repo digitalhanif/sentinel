@@ -248,6 +248,22 @@ High-assurance security is defined by verifiable controls and independent accept
 
 All Sentinel internal network communication across service or host boundaries must traverse authenticated dedicated WireGuard routes, including API, identity, event relay, PostgreSQL, Valkey, OpenSearch, analytics, automation, management and native collector backchannels. Internal services must bind to their designated private interfaces, use narrowly scoped peer addresses and AllowedIPs, authenticated TLS with service-level identity, and default-deny firewalls for IPv4 and IPv6. Same-process and Unix-domain-socket communication has no network route; any exception for same-host TCP or unpublished container bridges requires explicit Founder acceptance. Prevent direct-route fallback when the WireGuard link is unavailable. Public browser HTTPS and approved external provider calls occur through designated authenticated ingress/egress boundaries. Verify effective routes and negative unauthorized access before activation.
 
+## Founder-approved Sentinel Secure Tunnel — Zero Trust Private Access
+
+Sentinel provides WireGuard-based private access for its internal services and, as an entitled commercial module, customer applications and managed devices. Customer application connectors and authorized devices receive independent scoped cryptographic identities.
+
+- Three tunnel types: internal service, customer application connector, and managed device access.
+- Controlled peer enrollment, key ownership verification, tenant-specific non-overlapping address allocation, narrow AllowedIPs and route authorization.
+- Tenant isolation, deny-by-default network and application policies, destination/port allowlists, device verification and action-level authorization.
+- Private gateway control plane with mTLS, explicit service identities, audited provisioning, key rotation, expiry, revocation and fail-closed route handling.
+- Realtime tunnel health and session telemetry (handshake, connection/disconnection, peer state and permitted traffic metadata), tenant-scoped history and alerts via WebSocket.
+- Super Admin manages platform policies, plans, entitlement limits, gateway health and audited support. Customers manage authorized connectors, devices, routes, policies and their own tunnel logs.
+- Restrict egress and lateral access, prevent route conflicts, IP/MAC impersonation, unauthorized peer traffic and cross-tenant access. Enforce IPv4 and IPv6 independently.
+- Design customer connector installation and enrollment with signed artifacts, one-time enrollment, credential rotation, recovery and rollback.
+- Pilot in isolated networks with positive and negative packet tests, revocation, failover, throughput/load and route restoration evidence. Do not activate customer or production routes until independently accepted.
+
+Commercial scope is private access to authorized applications and infrastructure. Exact pricing, capacity, supported platforms, gateway topology and entitlement limits remain open product decisions.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
