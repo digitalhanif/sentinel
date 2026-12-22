@@ -268,6 +268,18 @@ Commercial scope is private access to authorized applications and infrastructure
 
 Customer-authorized administrators can suspend and revoke a subject across integrated applications, browsers, devices, API access and managed tunnels. PostgreSQL is authoritative for suspension and revocation epochs. Publish durable invalidations via the outbox, Valkey and authenticated WebSockets. Every application must independently enforce current suspension at access boundaries, reject new login and refresh, terminate active streams/tunnels and cancel supported jobs. Use short-lived leases for distributed workers and acknowledge revocation per application; show pending or unreachable integrations honestly. Require tenant-scoped privileged authorization, step-up, reason, audit, idempotency and explicit audited restoration. Already committed operations are not reversed. Reuse of old credentials and sessions remains denied after restoration; fresh authentication is required. Verify end-to-end with two tenants and disconnected consumers.
 
+## Founder-approved subscribed customer realtime dashboard and webhooks
+
+Active Sentinel subscribers receive tenant-scoped realtime security activities and notifications in the Digital Hanif customer dashboard. The standalone product implements and independently accepts this capability before website integration.
+
+- Show authenticated security activity, session/device/IP changes, policy outcomes, incidents, tunnel health, revocation progress and administrator actions as permitted by role and entitlement. Include event time, severity, status and safe reason codes.
+- WebSocket-only dashboard updates with authorized subscriptions, reconnect snapshots, durable PostgreSQL outbox and Valkey scoped invalidation. No periodic HTTP polling. Recheck membership, entitlement and revocation on every delivery or command.
+- Customer administrators can add, verify, edit, pause and revoke webhook endpoints; select supported event types, severity and application scope; manage signing key rotation and inspect delivery status.
+- Deliver signed versioned events over HTTPS with unique event IDs, timestamps, replay protection, idempotency, bounded retries, queue limits, circuit breaking and delivery audit. Treat third-party URLs as untrusted: block private, loopback, link-local, metadata and reserved destinations; validate resolved addresses and redirects, enforce dedicated restricted egress and destination ownership verification.
+- Minimize outbound payloads. Omit raw fingerprints, tokens, credentials, DNS content and sensitive personal data by default. Require explicit authorized export scope for additional fields.
+- Suspend delivery and subscriptions on entitlement expiry or revocation; isolate tenants and support authorized replay of failed delivery without duplicate side effects. Record retry, permanent failure, receipt and disabled endpoint status.
+- Define customer plan quotas, retention, delivery latency and availability targets during commercial planning. Validate reconnect, webhook SSRF, DNS rebinding, rotation, outbox replay and tenant isolation before launch.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
