@@ -244,6 +244,10 @@ High-assurance security is defined by verifiable controls and independent accept
 - Require tamper-evident audit checkpoints, restricted log access, encrypted backups, restore tests, certificate/key expiry alerts, and independent validation of transport, identity, key lifecycle and tenant isolation.
 - Do not claim traffic anonymity, immunity to compromise, or formal military/FIPS certification without applicable independent certification and evidence. 
 
+## Founder P0 internal transport rule
+
+All Sentinel internal network communication across service or host boundaries must traverse authenticated dedicated WireGuard routes, including API, identity, event relay, PostgreSQL, Valkey, OpenSearch, analytics, automation, management and native collector backchannels. Internal services must bind to their designated private interfaces, use narrowly scoped peer addresses and AllowedIPs, authenticated TLS with service-level identity, and default-deny firewalls for IPv4 and IPv6. Same-process and Unix-domain-socket communication has no network route; any exception for same-host TCP or unpublished container bridges requires explicit Founder acceptance. Prevent direct-route fallback when the WireGuard link is unavailable. Public browser HTTPS and approved external provider calls occur through designated authenticated ingress/egress boundaries. Verify effective routes and negative unauthorized access before activation.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
