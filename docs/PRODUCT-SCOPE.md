@@ -315,6 +315,23 @@ Authorized customers can schedule or manually trigger scans against verified app
 
 Provide a separate malware protection module for authorized websites and application servers. Support Linux and Windows server agents with signed artifacts, explicit enrollment, scoped service identity and private WireGuard management. Capabilities include scheduled and on-demand scans, upload quarantine and malware scanning, file integrity and defacement monitoring, suspicious web shell indicators, ransomware behavior indicators, realtime notifications/webhooks, trusted signature updates and audited recovery. Candidate engines include ClamAV, YARA and Wazuh subject to compatibility and commercial license review. Agent collectors use least privilege, bounded CPU/memory/IO and explicit monitored paths. Scan isolated copies or quarantined files where feasible. Quarantine must preserve recoverability and evidence, require authorized policy and prevent arbitrary deletion; privileged process isolation and destructive cleanup require explicit approved action. Signature updates must authenticate provenance and support rollback. Public URL scanning cannot inspect private server files or guarantee absence of malware; show coverage and scan freshness. Independently test malware fixtures, false positives, quarantine/restore, resource limits, agent revocation and tenant isolation before release.
 
+## Founder-approved final cybersecurity expansion and scope freeze
+
+| Module | Delivery requirement |
+| --- | --- |
+| WAF | Realtime application attack blocking through authorized gateway, versioned rules and safe rollback. |
+| Virtual patching | Temporary scoped mitigations with expiry, evidence and independent regression checks. |
+| DDoS integration | Upstream mitigation provider integration and bounded origin admission; do not promise volumetric mitigation from a single VPS. |
+| Security posture management | Authorized infrastructure configuration checks and remediation guidance. |
+| Attack surface management | Discover and monitor only approved customer-owned assets and exposure. |
+| TLS certificate monitoring | Validate hostname, chain, expiration and configuration; notify owners. |
+| Software supply chain security | Dependency, artifact, SBOM and signature verification workflows. |
+| Backup security monitoring | Verify backup integrity, freshness, access and restore readiness. |
+| Incident forensics | Preserve authorized scoped evidence with chain of custody, retention and restricted access. |
+| Security compliance reports | Evidence-based control reports; do not imply independent certifications. |
+
+Founder approved this expansion and directed development to resume. Prioritize core P0 security, build integration, tests and delivery of approved product before adding further capabilities. Any subsequent scope expansion requires a separate decision.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
