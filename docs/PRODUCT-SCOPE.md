@@ -264,6 +264,10 @@ Sentinel provides WireGuard-based private access for its internal services and, 
 
 Commercial scope is private access to authorized applications and infrastructure. Exact pricing, capacity, supported platforms, gateway topology and entitlement limits remain open product decisions.
 
+## Founder-approved P0 global session revocation
+
+Customer-authorized administrators can suspend and revoke a subject across integrated applications, browsers, devices, API access and managed tunnels. PostgreSQL is authoritative for suspension and revocation epochs. Publish durable invalidations via the outbox, Valkey and authenticated WebSockets. Every application must independently enforce current suspension at access boundaries, reject new login and refresh, terminate active streams/tunnels and cancel supported jobs. Use short-lived leases for distributed workers and acknowledge revocation per application; show pending or unreachable integrations honestly. Require tenant-scoped privileged authorization, step-up, reason, audit, idempotency and explicit audited restoration. Already committed operations are not reversed. Reuse of old credentials and sessions remains denied after restoration; fresh authentication is required. Verify end-to-end with two tenants and disconnected consumers.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
