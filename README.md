@@ -4,6 +4,6 @@ Sentinel is Digital Hanif's planned paid security service. The Digital Hanif Sup
 
 Read the [Sentinel product scope](docs/PRODUCT-SCOPE.md) for the product boundaries, dashboard and Super Admin responsibilities, account protection requirements, privacy/security requirements, delivery gates and open decisions.
 
-The technology baseline aligns with DigitalHanif.com Dashboard V1: Next.js, React, TypeScript, Node.js, PostgreSQL, Valkey, OpenSearch, authenticated WebSockets, Caddy, private WireGuard routes and server-verified Cloudflare Turnstile. Sentinel-specific providers, billing and deployment are still pending approval.
+The technology baseline aligns with DigitalHanif.com Dashboard V1 and the recovered Sentinel P0 architecture: Next.js, React, TypeScript, Node.js, PostgreSQL, Valkey, OpenSearch, authenticated WebSockets, Caddy, private WireGuard routes, nftables and server-verified Cloudflare Turnstile. FingerprintJS v5+, Authelia, n8n, YubiKey/FIDO2-WebAuthn and TPM 2.0 are recorded as approved or proposed components; integration, compatibility and deployment remain pending verification. No mandatory paid security API is approved. See the product scope for component status and limits.
 
 Sentinel integrations, pricing, service availability and production enforcement are not yet verified or announced.
