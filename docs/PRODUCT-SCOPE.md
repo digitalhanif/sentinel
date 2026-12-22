@@ -6,7 +6,7 @@
 **Product/security architecture:** Approved scope  
 **Runtime, pricing and production integrations:** Not yet specified or verified
 
-Sentinel is a commercial, paid security service managed centrally through Digital Hanif Super Admin. Customers can purchase Sentinel from the Digital Hanif user dashboard, then manage their subscription, protected applications, security preferences and account events there. The same Sentinel security capability is intended to protect the Digital Hanif user dashboard and its account flows. Product billing, subscription terms, exact plan features and rollout dates require separate approval.
+Sentinel is an independent commercial, paid security product governed by Digital Hanif Super Admin. The standalone Sentinel product must be completed and independently security-accepted first. Only then will its service be integrated into Digital Hanif website account flows and offered through the Digital Hanif user dashboard. After that integration, customers can purchase Sentinel and manage their subscription, protected applications, security preferences and account events there. Do not make Sentinel a dependency of Digital Hanif authentication while Sentinel itself is incomplete. Product billing, subscription terms, exact plan features and rollout dates require separate approval.
 
 ## Product responsibilities
 
@@ -53,7 +53,7 @@ Unpurchased or inactive Sentinel services do not appear as enabled products. An 
 
 ## Digital Hanif account protection
 
-Sentinel is intended to provide a shared security decision service to Digital Hanif account entry points, including registration, login, session-risk checks and protected account changes. The application remains responsible for authenticating users, verifying identity-provider assertions, enforcing authorization, protecting sessions and denying access when required security checks cannot be verified.
+This is a downstream integration phase, not the first Sentinel build task. After the standalone Sentinel product is complete and passes independent security acceptance, it may provide risk decisions to Digital Hanif account entry points, including registration, login, session-risk checks and protected account changes. Digital Hanif remains responsible for authenticating users, verifying identity-provider assertions, enforcing authorization and protecting sessions. Define and test the service contract before integration; Sentinel must not become a dependency of the website’s login before this gate passes.
 
 Sentinel must not become a single point of silent bypass. Define explicit outcomes for unavailable checks: fail closed for high-risk or required checks, and use only a documented, narrowly scoped fallback for lower-risk checks. Never trust a browser-supplied “verified” result.
 
@@ -168,21 +168,23 @@ Store only data necessary for the stated security purpose. Define event schemas,
 
 ## Delivery phases and gates
 
-1. **Product and threat model:** define supported users, protected apps, data purposes, retention, false-positive handling, service boundaries and abuse cases.
-2. **Identity and policy contract:** define signed service requests/results, tenant and application identity, replay prevention, failure semantics and versioned policy decisions.
-3. **Super Admin governance:** define RBAC, approvals, audit, plan/entitlement management, support access and rollback.
-4. **Customer dashboard:** implement purchase-aware enrollment, application setup, permitted VPN/proxy preferences, event history and account recovery UX.
-5. **Security integrations:** implement server-verified challenge, abuse/rate checks, privacy-scoped device signals and session risk after provider contracts are approved.
-6. **Isolated testing:** test tenant isolation, authorization bypass, replay, forged client results, credential stuffing, challenge abuse, proxy false positives, outage handling, event privacy, retention and deletion.
-7. **Pilot and rollout:** begin with an explicitly approved non-production integration. Expand only after security, privacy, reliability and support acceptance.
-8. **Production gate:** require explicit Founder approval after independent end-to-end tests, verified service identities, private routes, operational monitoring, rollback and customer terms are ready.
+The order is mandatory: finish the standalone DH Sentinel product first, then integrate Sentinel into Digital Hanif website services. The website cannot depend on an incomplete Sentinel deployment.
+
+1. **Standalone product definition:** finish threat model, product boundaries, customer/tenant model, data purpose and retention, privacy terms, false-positive handling, and service outage behavior.
+2. **Standalone Sentinel foundation:** implement Sentinel identity and administration boundaries, policy/API contracts, deterministic policy engine, device/IP signal adapters, event/audit model, isolated customer tenancy, and secure service-to-service interfaces.
+3. **Standalone Super Admin and customer service:** build product governance, plans/entitlements, protected-application enrollment, customer security preferences, event review, recovery/support processes, and the paid-service lifecycle.
+4. **Complete security integrations:** integrate approved components including FingerprintJS, IP-API Pro and server-verified Turnstile behind replaceable server-side adapters. Add FIDO2/WebAuthn and supported-device TPM attestation only with verified platform support.
+5. **Standalone acceptance:** verify tenant isolation, authorization bypass, replay, forged client results, credential stuffing, challenge abuse, provider timeout/rate-limit behavior, proxy false positives, revocation, event privacy, retention/deletion, backup/restore, and rollback.
+6. **Independent Sentinel pilot and completion gate:** operate the product in an explicitly approved isolated environment; close security, reliability, privacy, support and billing gaps. Do not connect production Digital Hanif login yet.
+7. **Digital Hanif integration:** after standalone completion and Founder approval, add the verified Sentinel service contract to Digital Hanif registration, login, session-risk and protected account-change flows. Verify private routes, service identities, failure policy and end-to-end security independently.
+8. **Production rollout:** require explicit Founder approval after the standalone and integration gates both pass, with monitoring, customer terms, incident ownership and rollback ready.
 
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
 - Which Digital Hanif services Sentinel protects in each rollout phase.
 - Exact integration contracts, compatibility and licensing review for the recovered P0 components; IP-API.com Pro is Founder-reported, but subscription limits and the live contract still need verification.
-- IP reputation and VPN/proxy/hosting classification source that satisfies the no-mandatory-paid-API and no-vendor-lock-in policies.
+- IP-API Pro subscription limits, retention/processing terms and exact response fields; no additional paid reputation provider unless separately approved.
 - Data retention periods and precise fingerprint/IP fields.
 - Tenant policy boundaries and the appeal/support process.
 - Availability targets and outage behaviour for each check.
