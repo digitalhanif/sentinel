@@ -284,6 +284,17 @@ Active Sentinel subscribers receive tenant-scoped realtime security activities a
 
 The Digital Hanif Super Admin Sentinel console provides distinct realtime monitoring views for first-party Digital Hanif services and subscribed customer tenants. First-party alerts cover Digital Hanif websites, accounts, APIs, devices, managed tunnels and integrated services. Customer monitoring is tenant-filterable with separate severity queues, incident counts, service health, acknowledgment and escalation status. The default cross-tenant operational view displays minimized incident metadata and aggregate security signals; raw IP, fingerprint, DNS content and private customer records require explicit authorized purpose-bound access, support reason, step-up, expiry and audit. Customer-specific containment actions are subject to delegated tenant authority and scoped entitlements. Deliver updates through authenticated WebSockets with PostgreSQL authoritative data and Valkey invalidation. Apply role-specific authorization, tenant isolation, retention, notification preferences, alert deduplication, incident assignment and tamper-evident audit. Verify that first-party and customer contexts cannot be accidentally combined in queries, exports or response actions. No production integration before standalone acceptance.
 
+## Founder-approved commercial baseline (USD)
+
+| Plan | Monthly | Annual (20% discount) | Apps | Monthly checks | Managed devices | Included tunnels | Webhooks | Retention |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
+| Essential | $19 | $182.40 | 1 | 10,000 | 10 | Add-on | 1 | 30 days |
+| Professional (flagship) | $49 | $470.40 | 5 | 100,000 | 50 | 3 | 5 | 90 days |
+| Business | $149 | $1,430.40 | 20 | 500,000 | 250 | 10 | 20 | 180 days |
+| Enterprise | Custom | Custom | Custom | Custom | Custom | Custom | Custom | Custom |
+
+Monthly add-ons: additional application $5; additional 10,000 security checks $5; additional tunnel $5; additional 10 managed devices $5; dedicated gateway from $49. Essential standard support; Professional and Business priority support; Enterprise dedicated support. Core security, including device-bound sessions and revocation, applies across paid tiers. Professional and Business include advanced management, and Enterprise custom governance. Enforce entitlements server-side; define check counting and fair-use/overage behavior before billing. Approved commercial baseline, subject to pilot cost validation before publication or charging.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
