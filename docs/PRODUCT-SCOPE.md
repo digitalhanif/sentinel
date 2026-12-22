@@ -332,6 +332,10 @@ Provide a separate malware protection module for authorized websites and applica
 
 Founder approved this expansion and directed development to resume. Prioritize core P0 security, build integration, tests and delivery of approved product before adding further capabilities. Any subsequent scope expansion requires a separate decision.
 
+## Framework and web server compatibility targets
+
+Sentinel Connect uses framework-independent versioned REST contracts plus first-party browser SDK, maintained language adapters and gateway/agent integrations. Initial supported-target matrix: Next.js/React, Vue, Angular, Svelte, Node.js/Express/NestJS, Python/Django/Flask/FastAPI, PHP/Laravel/Symfony, ASP.NET Core, Java/Spring Boot, Go, Rust, WordPress/WooCommerce and Drupal. Web server and gateway targets: Nginx, Apache, Caddy, IIS, Traefik, HAProxy, LiteSpeed and OpenLiteSpeed. Linux/Windows server agents and WireGuard connectors are separate supported targets. Maintain platform-specific guides, tested version ranges, integration capabilities and explicit known limitations. Generic HTTPS/REST connectivity does not guarantee complete feature parity. Publish compatibility only for independently tested combinations; prioritize SDK/gateway contracts before individual adapters.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
