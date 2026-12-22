@@ -187,6 +187,7 @@ These requirements extend the standalone product. P0 is required before launch. 
 | Priority | Capability | Acceptance outcome |
 | --- | --- | --- |
 | P0 | Account takeover detection | Correlate authenticated account events, suspicious access and recovery changes; provide revocation and review. |
+| P0 | Device-bound cryptographic sessions | Require proof of possession of the enrolled device key for protected session refresh and sensitive access. Reject copied bearer cookies on unsupported or unverified devices for protected actions; supported native/browser mechanisms must be independently verified. Manage revocation, rotation, recovery and short session lifetimes. Never rely on fingerprint or IP alone. |
 | P0 | Session hijacking detection | Recognize unexpected session/device/network transitions, enforce replay protection, revoke sessions and require step-up as appropriate. |
 | P0 | Impossible travel detection | Compare timestamped approximate locations with uncertainty and VPN/mobile-network effects; challenge suspicious transitions. |
 | P0 | Stolen credential detection | Check compromised credentials with a privacy-preserving approved source; never transmit plaintext passwords or complete password hashes to external services. |
