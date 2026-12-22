@@ -206,6 +206,29 @@ These requirements extend the standalone product. P0 is required before launch. 
 
 No additional paid provider is selected. Implement the features in isolated Sentinel development before Digital Hanif website integration. A signal alone cannot establish identity. Each launch feature requires runtime integration and independent security acceptance.
 
+## Founder-approved second cybersecurity expansion
+
+| Priority | Feature | Delivery requirement |
+| --- | --- | --- |
+| P0 | Password spraying detection | Correlate attempts across accounts without retaining submitted passwords. |
+| P0 | Distributed bot detection | Correlate scoped IP, device and rate signals across attack patterns. |
+| P0 | Session fixation protection | Rotate session identifiers after authentication and privilege changes. |
+| P0 | API request signing | Use established authenticated request protocols, bounded timestamps and replay protection. |
+| P0 | Account enumeration protection | Uniform public responses and bounded timing for account and recovery flows. |
+| P0 | Security key cloning indicators | Evaluate authenticator counter anomalies where supported; account for synced keys and zero counters. |
+| P0 | Vulnerability management | Scan dependencies, images and authorized services; triage remediation and independently verify fixes. |
+| P1 | DNS tunnel detection | Detect patterns on explicitly authorized DNS infrastructure, with retention and false-positive review. |
+| P1 | Browser integrity monitoring | Correlate observable tampering signals and distinguish unknown from verified evidence. |
+| P1 | Honeytokens | Use tenant-scoped inert canary credentials or resources with audited alerting and no production privileges. |
+| P1 | ASN reputation intelligence | Combine approved network signals with versioned policy and explainable outcomes. |
+| P1 | Behavioral risk analysis | Use purpose-bound security event correlation. |
+| P1 | Security policy simulator | Run versioned proposed policies against authorized historical or synthetic events without enforcing them. |
+| P1 | Automated incident response | Deterministic, scoped revocation and alerts with human review for high-impact actions and audit records. |
+
+### Approved open-source-first technology candidates
+
+Reuse existing PostgreSQL, Valkey, OpenSearch, WireGuard, nftables, Authelia, Caddy, n8n, FingerprintJS and Cloudflare Turnstile. Use the existing IP-API Pro subscription for network enrichment. Candidate integrations for the expanded product: SimpleWebAuthn (passkeys), TPM2-Tools or Keylime (native attestation), Zeek and Suricata (authorized network monitoring), Trivy and OWASP ZAP (vulnerability assessment), MISP and abuse.ch feeds (threat intelligence). Maintain replaceable adapters. Verify compatibility, current license, commercial SaaS use, feed terms, data handling and redistribution requirements before activating each candidate. No additional paid subscription or live infrastructure change is authorized by this scope. Proprietary policy, device/session intelligence, product dashboards and incident orchestration remain Sentinel components.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
