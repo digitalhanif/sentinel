@@ -280,6 +280,10 @@ Active Sentinel subscribers receive tenant-scoped realtime security activities a
 - Suspend delivery and subscriptions on entitlement expiry or revocation; isolate tenants and support authorized replay of failed delivery without duplicate side effects. Record retry, permanent failure, receipt and disabled endpoint status.
 - Define customer plan quotas, retention, delivery latency and availability targets during commercial planning. Validate reconnect, webhook SSRF, DNS rebinding, rotation, outbox replay and tenant isolation before launch.
 
+## Founder-approved Super Admin security operations views
+
+The Digital Hanif Super Admin Sentinel console provides distinct realtime monitoring views for first-party Digital Hanif services and subscribed customer tenants. First-party alerts cover Digital Hanif websites, accounts, APIs, devices, managed tunnels and integrated services. Customer monitoring is tenant-filterable with separate severity queues, incident counts, service health, acknowledgment and escalation status. The default cross-tenant operational view displays minimized incident metadata and aggregate security signals; raw IP, fingerprint, DNS content and private customer records require explicit authorized purpose-bound access, support reason, step-up, expiry and audit. Customer-specific containment actions are subject to delegated tenant authority and scoped entitlements. Deliver updates through authenticated WebSockets with PostgreSQL authoritative data and Valkey invalidation. Apply role-specific authorization, tenant isolation, retention, notification preferences, alert deduplication, incident assignment and tamper-evident audit. Verify that first-party and customer contexts cannot be accidentally combined in queries, exports or response actions. No production integration before standalone acceptance.
+
 ## Open decisions
 
 - Final plan names, prices, quotas, billing provider and regional availability.
