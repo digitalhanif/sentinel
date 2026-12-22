@@ -56,6 +56,36 @@ Sentinel is intended to provide a shared security decision service to Digital Ha
 
 Sentinel must not become a single point of silent bypass. Define explicit outcomes for unavailable checks: fail closed for high-risk or required checks, and use only a documented, narrowly scoped fallback for lower-risk checks. Never trust a browser-supplied “verified” result.
 
+## Technology baseline and integration boundaries
+
+This section derives from the approved DigitalHanif.com Dashboard V1 architecture and the existing FCC service inventory. It records the reusable baseline and distinguishes it from choices that still need an implementation decision. It does not claim that Sentinel is deployed.
+
+| Area | Technology or contract | Status |
+| --- | --- | --- |
+| Customer and Super Admin interfaces | Next.js App Router, React, TypeScript and Node.js, aligned with the DigitalHanif.com application | Existing Dashboard V1 stack; Sentinel-specific screens and runtime wiring pending |
+| Identity | Central Digital Hanif identity boundary, with standards-based OIDC authorization code and PKCE S256 handoff | Existing Dashboard V1 contract; exact identity provider and live Sentinel integration pending |
+| Primary data store | PostgreSQL, with isolated Sentinel schemas/roles or a separately approved database boundary, parameterized SQL and row-level authorization | PostgreSQL is the ecosystem baseline; Sentinel ownership, roles and schema pending |
+| Ephemeral coordination | Valkey for bounded rate counters, short-lived coordination and authenticated invalidation only | Existing engine; Sentinel ACLs and TLS route pending. PostgreSQL remains authoritative for durable account, entitlement, policy and event records |
+| Search and event exploration | OpenSearch for indexed security-event search where needed, with tenant authorization applied before every result | Existing engine; Sentinel indexes, retention and access identity pending |
+| Realtime user events | Authenticated native WebSocket delivery through the Digital Hanif dashboard, with PostgreSQL durable event/outbox state and Valkey invalidation | Existing Dashboard V1 design; native transport and Sentinel event contract pending. No periodic polling |
+| Public ingress | Caddy as the only public application ingress | Ecosystem architecture requirement; Sentinel routes pending |
+| Cross-host service links | Dedicated WireGuard peer routes plus verified TLS, scoped service identities and exact allowlists | Founder-approved ecosystem requirement; Sentinel peer and service identity pending. Same-host calls stay local |
+| Browser challenge | Cloudflare Turnstile with server-side token validation and action/hostname checks | Founder-approved requirement; site keys and production contract pending |
+| Secret handling | Server-side approved secret store with references in configuration | Required; provider and store references pending |
+| Abuse and network reputation | Server-side signals for IP reputation, VPN/proxy/hosting-network classification and rate controls | Functional need approved; provider and implementation choices pending |
+| Subscription and billing | Server-verified purchase and entitlement flow surfaced in the Digital Hanif dashboard | Paid product approved; payment provider and plan details pending |
+
+### Technology rules
+
+- PostgreSQL is the only relational database. SQLite is prohibited in development, testing and production.
+- The browser never receives database, Valkey, OpenSearch or provider credentials. It cannot submit a trusted Sentinel decision or self-assign a tenant, role or entitlement.
+- Authentication remains the responsibility of the approved identity layer. Sentinel supplies risk and policy decisions and cannot silently authenticate a user or replace normal authorization.
+- Valkey is not the durable source for balances, policies, entitlements or event history. OpenSearch is an index and must not weaken the authoritative tenant check.
+- Browser fingerprint implementation, IP reputation vendor, proxy/VPN classification source, billing provider, secret-store product and Sentinel service deployment shape are not selected yet. Do not add vendor-specific code or public availability claims until reviewed.
+- FCC Paperclip is the internal workforce and governance project. It is not Sentinel’s customer identity system or the Digital Hanif product Super Admin runtime.
+
+Reference architecture records: [Dashboard V1 checkpoint](https://github.com/digitalhanif/digitalhanif.com/blob/digitalhanif-v2/design-references/orbit-05/dashboard-v1/README.md), [FCC ecosystem coordination policy](https://github.com/digitalhanif/founder-command-center/blob/main/docs/ECOSYSTEM-COORDINATION-POLICY.md), [FCC project registry](https://github.com/digitalhanif/founder-command-center/blob/main/organization/projects.json).
+
 ## Security architecture requirements
 
 These are requirements for later design and implementation. They do not claim that a deployed architecture or integration exists.
