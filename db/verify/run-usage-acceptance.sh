@@ -9,7 +9,10 @@ set -euo pipefail
 [[ "$SENTINEL_STAGING_DATABASE" =~ ^sentinel_usage_test_[a-z0-9_]+$ ]] ||
   { echo 'Use a dedicated sentinel_usage_test_* database' >&2; exit 2; }
 [[ $# == 4 ]] || { echo 'Usage: bash run-usage-acceptance.sh TENANT APP REQUEST_A REQUEST_B' >&2; exit 2; }
-uuid='^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12} -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+uuid='^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+for id in "$@"; do [[ "$id" =~ $uuid ]] || exit 2; done
+[[ "${3,,}" != "${4,,}" ]] || exit 2
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 export PGCONNECT_TIMEOUT=5
 export PGOPTIONS='-c statement_timeout=30000'
 probe() {
@@ -26,29 +29,6 @@ runtime_ok=$(psql -X -qAt -v ON_ERROR_STOP=1 -c "SELECT pg_has_role(current_user
 [[ "$runtime_ok" == t ]] || { echo 'Runtime login must inherit only the restricted usage privileges' >&2; exit 2; }
 PGSERVICE="$SENTINEL_ADMIN_PGSERVICE" psql -X -v ON_ERROR_STOP=1 -f "$script_dir/usage-acceptance.sql"
 # The SQL check rolls back. The native fixture persists in this disposable database.
-fixture_args=(-X -v ON_ERROR_STOP=1 -v tenant="$1" -v app="$2" -v first="$3" -v second="$4")
-PGSERVICE="$SENTINEL_ADMIN_PGSERVICE" psql "${fixture_args[@]}" -v setup=1 \
-  -f "$script_dir/usage-native-fixture.sql"
-bash "$script_dir/usage-concurrency.sh" "$@"
-PGSERVICE="$SENTINEL_ADMIN_PGSERVICE" psql "${fixture_args[@]}" \
-  -f "$script_dir/usage-native-fixture.sql"
-
-for id in "$@"; do [[ "$id" =~ $uuid ]] || exit 2; done
-[[ "${3,,}" != "${4,,}" ]] || exit 2
-script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-export PGCONNECT_TIMEOUT=5
-export PGOPTIONS='-c statement_timeout=30000'
-probe() {
-  PGSERVICE="$1" psql -X -qAt -v ON_ERROR_STOP=1 \
-    -c 'SELECT inet_server_addr(),inet_server_port(),current_database(),pg_postmaster_start_time()'
-}
-admin_target=$(probe "$SENTINEL_ADMIN_PGSERVICE")
-runtime_target=$(probe "$PGSERVICE")
-[[ -n "$admin_target" && "$admin_target" == "$runtime_target" ]] ||
-  { echo 'Admin and runtime services must reach the same staging database endpoint' >&2; exit 1; }
-PGSERVICE="$SENTINEL_ADMIN_PGSERVICE" psql -X -v ON_ERROR_STOP=1 -f "$script_dir/usage-acceptance.sql"
-# The SQL check rolls back. The native fixture persists in this disposable database.
-[[ "${3,,}" != "${4,,}" ]] || exit 2
 fixture_args=(-X -v ON_ERROR_STOP=1 -v tenant="$1" -v app="$2" -v first="$3" -v second="$4")
 PGSERVICE="$SENTINEL_ADMIN_PGSERVICE" psql "${fixture_args[@]}" -v setup=1 \
   -f "$script_dir/usage-native-fixture.sql"
