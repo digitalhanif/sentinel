@@ -38,7 +38,7 @@ export async function admitBillableDispatch(request: UsageRequest, store: UsageS
 // An inconclusive provider outcome leaves the reservation for reconciliation.
 export async function settleBillableDispatch(request: Omit<UsageRequest, "units">,
   outcome: "billable" | "not_billable" | "uncertain", store: UsageStore): Promise<boolean> {
-  if (outcome === "uncertain") return false;
+  if (outcome !== "billable" && outcome !== "not_billable") return false;
   const bill = outcome === "billable";
   const expected = bill ? "settled" : "released";
   try {

@@ -20,7 +20,16 @@ export async function ingestProviderUsageReceipt(
   const request = { ...expected };
   try {
     const verified = await verifier.verify(evidence);
-    if (!verified ||
+    if (!verified) return "unverified";
+    return await persistVerifiedReceipt(request, verified, writer);
+  } catch { return "unavailable"; }
+}
+
+export async function persistVerifiedReceipt(request: Readonly<UsageRequest>,
+  verified: NonNullable<Awaited<ReturnType<ProviderReceiptVerifier["verify"]>>>,
+  writer: PostgresUsageConnection): Promise<"recorded" | "unverified" | "unavailable"> {
+  try {
+    if (
         (verified.outcome !== "billable" && verified.outcome !== "not_billable") ||
         verified.request.tenantId !== request.tenantId ||
         verified.request.applicationId !== request.applicationId ||

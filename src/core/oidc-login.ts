@@ -55,7 +55,8 @@ export async function finishLogin(callback: URL, expectedCallback: URL,
         transaction.browserBinding !== browserBinding || transaction.state !== states[0]) return null;
     const identity = await client.exchange({ callback, state: transaction.state,
       nonce: transaction.nonce, verifier: transaction.verifier });
-    if (identity.issuer !== expectedIssuer || !identity.subject ||
+    if (identity.issuer !== expectedIssuer || typeof identity.subject !== "string" ||
+        !/^[\x21-\x7e]{1,255}$/.test(identity.subject) || transaction.expiresAt <= Date.now() ||
         !Number.isFinite(identity.authTime) || identity.authTime < Date.now() / 1000 - 300 || identity.authTime > Date.now() / 1000 + 5 ||
         (requireMfa && identity.assurance !== "mfa")) return null;
     return identity;
