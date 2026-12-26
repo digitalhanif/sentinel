@@ -1,13 +1,19 @@
 import { createServer } from "node:http";
 import type { PostgresUsageConnection } from "../core/postgres-usage.js";
+import { createPortalLogin } from "./login.js";
+import type { OidcClient } from "../core/oidc-login.js";
 import { createPortal } from "./portal.js";
 
 export function startPortal(socketPath: string, sessions: PostgresUsageConnection,
-  usage: PostgresUsageConnection) {
+  usage: PostgresUsageConnection, auth: {
+    pool: PostgresUsageConnection; client: OidcClient; issuer: string; callback: URL;
+  }) {
   if (!socketPath.startsWith("/") || socketPath.includes("\0")) {
     throw new Error("An absolute Unix socket path is required");
   }
   const route = createPortal(sessions, usage);
+  const callback = new URL(auth.callback.href);
+  const login = createPortalLogin(auth.pool, auth.client, auth.issuer, callback);
   const server = createServer({ requestTimeout: 10_000, headersTimeout: 5_000 }, async (req, res) => {
     try {
       if (!req.url?.startsWith("/") || req.url.startsWith("//") || req.url.includes("\\")) {
@@ -16,10 +22,15 @@ export function startPortal(socketPath: string, sessions: PostgresUsageConnectio
       }
       const headers = new Headers();
       for (const cookie of req.headersDistinct.cookie ?? []) headers.append("cookie", cookie);
-      const response = await route(new Request("https://sentinel.invalid" + req.url, {
+      const request = new Request(callback.origin + req.url, {
         method: req.method === "GET" ? "GET" : "POST", headers,
-      }));
-      res.writeHead(response.status, Object.fromEntries(response.headers));
+      });
+      const response = await login(request) ?? await route(request);
+      const cookies = response.headers.getSetCookie();
+      const outgoing = Object.fromEntries(response.headers);
+      delete outgoing["set-cookie"];
+      if (cookies.length) res.setHeader("Set-Cookie", cookies);
+      res.writeHead(response.status, outgoing);
       res.end(Buffer.from(await response.arrayBuffer()));
     } catch {
       if (!res.headersSent) res.writeHead(503, { "Cache-Control": "no-store" });
