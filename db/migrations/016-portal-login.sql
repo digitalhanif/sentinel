@@ -11,7 +11,7 @@ CREATE TABLE sentinel.portal_login_transaction (
   state text PRIMARY KEY CHECK (state ~ '^[A-Za-z0-9_-]{43}$'),
   nonce text NOT NULL CHECK (nonce ~ '^[A-Za-z0-9_-]{43}$'),
   verifier text NOT NULL CHECK (verifier ~ '^[A-Za-z0-9_-]{43}$'),
-  browser_binding text NOT NULL CHECK (browser_binding ~ '^[0-9a-f]{64}),
+  browser_binding text NOT NULL CHECK (browser_binding ~ '^[0-9a-f]{64}$'),
   expires_at timestamptz NOT NULL
 );
 CREATE INDEX portal_login_expiration ON sentinel.portal_login_transaction(expires_at);
