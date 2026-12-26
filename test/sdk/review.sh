@@ -32,5 +32,5 @@ du -sk node_modules
 "$repo/node_modules/.bin/tsc" --noEmit --strict --module NodeNext --target ES2022 \
   --typeRoots "$repo/node_modules/@types" --types node test/sdk/check.ts
 if [[ $mode == --prefer-online ]]; then
-  review_npm audit --audit-level=low
+  review_npm audit --audit --audit-level=low
 fi

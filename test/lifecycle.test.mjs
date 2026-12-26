@@ -91,3 +91,32 @@ test('withdrawal cancels pending collection and suppresses late results',async t
     assert.equal(reads,stage==='get'?1:0);
   }
 });
+test('expiry during verification prevents enrollment and assertion commits',async t=>{
+  const now=Date.now();
+  const clock=t.mock.method(Date,'now',()=>now);
+  const f=fixture();
+  const tx=await f.api.begin(register,'register',approval);
+  const result=await f.api.register(register,tx.id,{id:'key'},async o=>{
+    clock.mock.mockImplementation(()=>tx.expiresAt);
+    return registration(o);
+  });
+  assert.equal(result,false);
+  assert.equal(f.keys.size,0);
+  const {api,keys}=await enrolled();
+  const challenge=await api.begin(scope,'authenticate');
+  const success=await api.authenticate(scope,challenge.id,{id:'key'},async o=>{
+    clock.mock.mockImplementation(()=>challenge.expiresAt);
+    return assertion(o);
+  });
+  assert.equal(success,false);
+  assert.equal(keys.get('key').counter,0);
+});
+test('failed verifier and unavailable lifecycle store deny cleanly',async()=>{
+  const {api,store}=await enrolled();
+  const tx=await api.begin(scope,'authenticate');
+  const fail=async()=>{throw Error('private fixture');};
+  assert.equal(await api.authenticate(scope,tx.id,{id:'key'},fail),false);
+  assert.equal(await api.authenticate(scope,tx.id,{id:'key'},assertion),false);
+  store.issue=fail;
+  assert.equal(await api.begin(scope,'authenticate'),null);
+});
