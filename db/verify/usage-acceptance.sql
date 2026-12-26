@@ -9,6 +9,10 @@ VALUES ('00000000-0000-4000-8000-000000000101','00000000-0000-4000-8000-00000000
 INSERT INTO sentinel.subscription (tenant_id,plan_code,plan_version,status,starts_at,expires_at)
 VALUES ('00000000-0000-4000-8000-000000000101','essential',1,'active',now()-interval '1 day',now()+interval '1 day');
 
+INSERT INTO sentinel.tenant(id,name) VALUES ('00000000-0000-4000-8000-000000000201','Other tenant');
+INSERT INTO sentinel.protected_application(tenant_id,id,name)
+VALUES ('00000000-0000-4000-8000-000000000201','00000000-0000-4000-8000-000000000202','Other application');
+
 SET LOCAL ROLE sentinel_usage_provisioner;
 DO $$
 DECLARE t constant uuid := '00000000-0000-4000-8000-000000000101';
@@ -37,12 +41,16 @@ BEGIN
     OR has_table_privilege(current_user,'sentinel.usage_period','SELECT,INSERT,UPDATE,DELETE') THEN
     RAISE EXCEPTION 'Excess accounting privileges';
   END IF;
+  IF sentinel.reserve_usage(t,'00000000-0000-4000-8000-000000000202',r,1) IS DISTINCT FROM 'denied'
+    THEN RAISE EXCEPTION 'Foreign application admitted'; END IF;
   IF sentinel.reserve_usage(t,a,r,1) IS DISTINCT FROM 'reserved'
     OR sentinel.reserve_usage(t,a,r,1) IS DISTINCT FROM 'existing_reserved'
     OR sentinel.reserve_usage(t,a,r,2) IS DISTINCT FROM 'conflict'
     OR sentinel.reserve_usage(t,a,s,1) IS DISTINCT FROM 'quota_unavailable' THEN
     RAISE EXCEPTION 'Reservation, replay, conflict or quota check failed';
   END IF;
+  IF sentinel.finish_usage(t,'00000000-0000-4000-8000-000000000202',r,true) IS DISTINCT FROM 'denied'
+    THEN RAISE EXCEPTION 'Foreign application settlement'; END IF;
   IF sentinel.finish_usage(t,a,r,false) IS DISTINCT FROM 'released'
     OR sentinel.finish_usage(t,a,r,false) IS DISTINCT FROM 'existing_released'
     OR sentinel.reserve_usage(t,a,s,1) IS DISTINCT FROM 'reserved' THEN

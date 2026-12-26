@@ -31,6 +31,13 @@ RESET ROLE;
 DO $$
 DECLARE a uuid := '00000000-0000-4000-8000-000000000001';
 BEGIN
+ UPDATE sentinel.membership SET role='analyst' WHERE tenant_id=a;
+ IF EXISTS (SELECT FROM sentinel.portal_usage(repeat('a',64),a,a))
+ OR sentinel.issue_portal_session('https://issuer.invalid','fixture',repeat('c',64))
+ THEN RAISE EXCEPTION 'role downgrade'; END IF;
+ UPDATE sentinel.membership SET role='owner' WHERE tenant_id=a;
+ IF NOT EXISTS (SELECT FROM sentinel.portal_usage(repeat('a',64),a,a))
+ THEN RAISE EXCEPTION 'restore fixture access'; END IF;
  UPDATE sentinel.subscription SET expires_at=now() WHERE tenant_id=a;
  IF sentinel.open_usage_month(a) OR NOT EXISTS (SELECT FROM sentinel.portal_usage(repeat('a',64),a,a) WHERE status='expired')
  THEN RAISE EXCEPTION 'expired subscription'; END IF;
