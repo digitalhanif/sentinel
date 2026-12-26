@@ -11,6 +11,10 @@ The HTTP listener in src/portal/server.ts accepts an absolute Unix socket path a
 
 A fresh local PGlite PostgreSQL instance applied migrations 001–015. Existing usage assertions passed. With explicit role switching, an active portal session resolved, an incremented revocation epoch denied the old session, an authorized tenant owner received the summary, and an unrelated subject received no rows.
 
-## Deployment status
+## Runtime setup and acceptance
 
-Source wiring is saved. The host must still supply the PostgreSQL pools and the Authelia callback's authenticated session writer, which must atomically bind the new session to the current subject epoch. No live identity provider login, native socket integration test or VPS deployment was performed in this batch. Native two-connection quota acceptance remains pending.
+Build with npm run build after resolving and reviewing the declared packages in a clean checkout. Launch with npm run start:portal. SENTINEL_PORTAL_CONFIG points to a service-readable protected JSON file outside the checkout. Its structure follows PortalConfig in src/portal/bootstrap.ts. OIDC issuer and callback values are strings in the file. Use the exact registered HTTPS /auth/callback URL. Keep passwords, CA material and client secret out of repository and logs. Configure three non-superuser service logins and bind each only to its intended portal role. Keep the socket in a directory accessible only to Sentinel and the designated proxy.
+
+The Authelia client requires a signed RS256 ID token, recent authentication, a matching nonce and browser state, and verified MFA evidence in amr or the configured exact acr. Confirm the deployed provider emits the required assurance claim and that discovery, token, and JWKS endpoints use the approved issuer origin. Enroll issuer and subject mappings through authorized operations before login. Schedule sentinel.prune_portal_logins using the dedicated cleanup role with an explicit bounded limit.
+
+Local PGlite verification applied migrations 001–017 and passed existing quota assertions, authorized usage, callback binding, replay rejection, revocation and cleanup. The OIDC client was injected for that run. Package resolution and the compiled startup were not verified locally, and there was no live Authelia or native PostgreSQL/Caddy verification. Obtain deployment approval before provisioning service pools or staging infrastructure.
