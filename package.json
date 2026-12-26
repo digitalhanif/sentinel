@@ -1,0 +1,16 @@
+{
+  "name": "dh-sentinel",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start:portal": "node src/portal/main.ts"
+  },
+  "imports": {},
+  "dependencies": {
+    "openid-client": "^6.8.1",
+    "pg": "^8.16.3"
+  }
+}
