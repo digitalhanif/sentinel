@@ -1,6 +1,7 @@
 import type { PostgresUsageConnection } from "./postgres-usage.js";
 
 interface PortalSession {
+  digest: string;
   tenantId: string;
   subjectId: string;
 }
@@ -17,12 +18,12 @@ export function customerUsageHandler(
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
     try {
       const session = await authenticate(request);
-      if (!session || !uuid.test(session.tenantId) || !uuid.test(session.subjectId)) {
+      if (!session || !/^[a-f0-9]{64}$/.test(session.digest) || !uuid.test(session.tenantId) || !uuid.test(session.subjectId)) {
         return response({ error: "authentication_required" }, 401);
       }
       const { rows } = await portalPool.query(
-        "SELECT * FROM sentinel.customer_usage($1::uuid, $2::uuid)",
-        [session.tenantId, session.subjectId],
+        "SELECT plan_code,status,expires_at,to_char(month_start,'YYYY-MM-DD') AS month_start,checks_limit,checks_used,checks_reserved FROM sentinel.portal_usage($1,$2::uuid,$3::uuid)",
+        [session.digest, session.tenantId, session.subjectId],
       );
       if (rows.length === 0) return response({ error: "usage_unavailable" }, 404);
       if (rows.length !== 1) throw new Error("Invalid usage summary");

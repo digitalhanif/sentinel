@@ -10,7 +10,10 @@ try {
   const server = await launchPortal({
     ...raw, oidc: { ...raw.oidc, issuer: new URL(raw.oidc.issuer), callback: new URL(raw.oidc.callback) },
   });
+  let closing = false;
   function shutdown() {
+    if (closing) return;
+    closing = true;
     const deadline = setTimeout(() => server.closeAllConnections(), 10_000);
     deadline.unref();
     server.close(() => clearTimeout(deadline));

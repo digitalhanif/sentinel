@@ -4,13 +4,10 @@ import { createPortalLogin } from "./login.js";
 import type { OidcClient } from "../core/oidc-login.js";
 import { createPortal } from "./portal.js";
 
-export function startPortal(socketPath: string, sessions: PostgresUsageConnection,
+export function createPortalServer(sessions: PostgresUsageConnection,
   usage: PostgresUsageConnection, auth: {
     pool: PostgresUsageConnection; client: OidcClient; issuer: string; callback: URL;
   }) {
-  if (!socketPath.startsWith("/") || socketPath.includes("\0")) {
-    throw new Error("An absolute Unix socket path is required");
-  }
   const route = createPortal(sessions, usage);
   const callback = new URL(auth.callback.href);
   const login = createPortalLogin(auth.pool, auth.client, auth.issuer, callback);
@@ -21,9 +18,11 @@ export function startPortal(socketPath: string, sessions: PostgresUsageConnectio
         return;
       }
       const headers = new Headers();
-      for (const cookie of req.headersDistinct.cookie ?? []) headers.append("cookie", cookie);
+      headers.set("cookie", (req.headersDistinct.cookie ?? []).join("; "));
+      const origins = req.headersDistinct.origin;
+      if (origins?.length === 1) headers.set("origin", origins[0]);
       const request = new Request(callback.origin + req.url, {
-        method: req.method === "GET" ? "GET" : "POST", headers,
+        method: req.method === "GET" || req.method === "POST" ? req.method : "PUT", headers,
       });
       const response = await login(request) ?? await route(request);
       const cookies = response.headers.getSetCookie();
@@ -37,5 +36,12 @@ export function startPortal(socketPath: string, sessions: PostgresUsageConnectio
       res.end();
     }
   });
-  return server.listen(socketPath);
+  return server;
+}
+
+export function startPortal(socketPath: string, ...args: Parameters<typeof createPortalServer>) {
+  if (!socketPath.startsWith("/") || socketPath.includes("\0")) {
+    throw new Error("An absolute Unix socket path is required");
+  }
+  return createPortalServer(...args).listen(socketPath);
 }

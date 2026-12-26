@@ -6,7 +6,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "tsc --module NodeNext --target ES2022 --strict --skipLibCheck --rootDir src --outDir dist src/portal/main.ts",
+    "build": "tsc --module NodeNext --target ES2022 --strict --skipLibCheck --rootDir src --outDir dist src/portal/main.ts src/core/billable-check.ts src/core/provider-usage-receipt.ts src/core/ip-intelligence.ts",
+    "test": "npm run build && node --test test/*.test.mjs",
     "start:portal": "node dist/portal/main.js"
   },
   "dependencies": {

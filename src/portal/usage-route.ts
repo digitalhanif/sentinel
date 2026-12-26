@@ -7,7 +7,7 @@ const escape = (value: unknown) => String(value ?? "").replace(/[&<>"']/g, chara
 const headers = {
   "Content-Type": "text/html; charset=utf-8",
   "Cache-Control": "private, no-store",
-  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
   "X-Content-Type-Options": "nosniff",
 };
 
@@ -39,7 +39,7 @@ export function createUsageRoutes(authenticate: Authenticate, pool: PostgresUsag
       const message = summary.status === 401 ? "Sign in to see your subscription and usage."
         : summary.status === 404 ? "Usage is unavailable for this account."
         : "Usage is temporarily unavailable. Please try again.";
-      return page(`<p>${message}</p>`, summary.status);
+      return page(`<p>${message}</p>${summary.status === 401 ? '<a href="/auth/login">Sign in</a>' : ""}`, summary.status);
     }
     const data = await summary.json();
     const label = (name: string, value: unknown) => `<div><dt>${name}</dt><dd>${escape(value)}</dd></div>`;
@@ -49,6 +49,7 @@ export function createUsageRoutes(authenticate: Authenticate, pool: PostgresUsag
       : "<p>No quota has been assigned for the current UTC month.</p>";
     return page(`<section><h2>Current plan</h2><dl>${label("Plan", data.plan)}
       ${label("Status", data.status)}${label("Expires", data.expiresAt)}</dl></section>
-      <section><h2>Security checks</h2>${usage}</section>`, 200);
+      <section><h2>Security checks</h2>${usage}</section>
+      <form method="post" action="/auth/logout"><button>Sign out</button></form>`, 200);
   };
 }

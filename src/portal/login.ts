@@ -1,3 +1,4 @@
+import { sessionDigest } from "./portal.js";
 import { createHash, randomBytes } from "node:crypto";
 import { beginLogin, finishLogin, type LoginStore, type OidcClient } from "../core/oidc-login.js";
 import type { PostgresUsageConnection } from "../core/postgres-usage.js";
@@ -38,6 +39,20 @@ export function createPortalLogin(pool: PostgresUsageConnection, client: OidcCli
   const store = postgresLoginStore(pool);
   return async (request: Request): Promise<Response | null> => {
     const url = new URL(request.url);
+    if (url.pathname === "/auth/logout") {
+      if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...headers, Allow: "POST" } });
+      if (url.origin !== callback.origin || request.headers.get("origin") !== callback.origin)
+        return new Response(null, { status: 403, headers });
+      const tokenDigest = sessionDigest(request);
+      if (!tokenDigest) return new Response(null, { status: 401, headers });
+      try {
+        await pool.query("SELECT sentinel.end_portal_session($1)", [tokenDigest]);
+        return new Response("Signed out of Sentinel.", { headers: { ...headers,
+          "Set-Cookie": "__Host-sentinel-session=" + attributes + "; Max-Age=0" } });
+      } catch {
+        return new Response("Sign-out failed. Please retry.", { status: 503, headers });
+      }
+    }
     if (url.pathname !== "/auth/login" && url.pathname !== "/auth/callback") return null;
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { ...headers, Allow: "GET" } });
     if (url.origin !== callback.origin) return new Response(null, { status: 400, headers });

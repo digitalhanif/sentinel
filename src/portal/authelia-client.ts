@@ -8,13 +8,14 @@ export async function createAutheliaClient(options: {
   const issuer = new URL(options.issuer.href);
   const callback = new URL(options.callback.href);
   if ([issuer, callback].some(url => url.protocol !== "https:" || url.username ||
-      url.password || url.search || url.hash) || !clientId || !secret) {
+      url.password || url.search || url.hash) || callback.pathname !== "/auth/callback" || !clientId || !secret ||
+      (mfaAcr !== undefined && (typeof mfaAcr !== "string" || !mfaAcr.trim()))) {
     throw new Error("Invalid OIDC configuration");
   }
 
   const config = await oidc.discovery(issuer, clientId,
     { id_token_signed_response_alg: "RS256" }, oidc.ClientSecretBasic(secret),
-    { execute: [oidc.enableNonRepudiationChecks] });
+    { timeout: 8, execute: [oidc.enableNonRepudiationChecks] });
   config.timeout = 8;
   const metadata = config.serverMetadata();
   for (const endpoint of [metadata.authorization_endpoint, metadata.token_endpoint, metadata.jwks_uri]) {
