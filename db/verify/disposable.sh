@@ -72,8 +72,8 @@ export SENTINEL_DISPOSABLE_DB=yes SENTINEL_STAGING_DATABASE=$db
 export SENTINEL_ADMIN_PGSERVICE=sentinel_admin PGSERVICE=sentinel_runtime
 ids=(00000000-0000-4000-8000-00000000030{1..4})
 bash run-usage-acceptance.sh "${ids[@]}"
-bash ../jobs/run.sh cleanup
-bash ../jobs/run.sh recovery "${ids[0]}" "${ids[1]}"
+bash ../jobs/observe.sh cleanup
+bash ../jobs/observe.sh recovery "${ids[0]}" "${ids[1]}"
 unset PGSERVICE
 pg_dump "${admin[@]}" -Fc -f "$root/fixture.dump" "$db"
 createdb "${admin[@]}" restored

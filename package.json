@@ -11,6 +11,7 @@
     "test:postgres": "bash db/verify/disposable.sh",
     "check:sdk": "tsc --noEmit --strict --module NodeNext --target ES2022 test/sdk/check.ts",
     "review:sdk": "bash test/sdk/review.sh",
+    "benchmark": "npm run build && node test/benchmark.mjs",
     "start:portal": "node dist/portal/main.js"
   },
   "dependencies": {

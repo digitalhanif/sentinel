@@ -18,4 +18,5 @@ esac
 : "${PGSERVICEFILE:?Require explicit service file}"
 [[ $PGSERVICEFILE == /* && -r $PGSERVICEFILE ]] || exit 2
 export PGSERVICE=$service PGCONNECT_TIMEOUT=5
+if [[ ${SENTINEL_JOB_REPORT:-} == yes ]]; then args+=(-qAt); fi
 exec psql -X -w -v ON_ERROR_STOP=1 "${args[@]}"
