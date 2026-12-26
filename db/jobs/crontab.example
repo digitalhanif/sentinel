@@ -1,0 +1,4 @@
+# Per-user templates. Install each line separately under its own restricted job user.
+# Pre-create the respective private run directory and protected service file.
+*/5 * * * * PGSERVICEFILE=/etc/sentinel/cleanup.conf flock -n /run/sentinel-cleanup/run.lock bash /opt/sentinel/db/jobs/run.sh cleanup
+*/5 * * * * PGSERVICEFILE=/etc/sentinel/recovery.conf flock -n /run/sentinel-recovery/TENANT-APP.lock bash /opt/sentinel/db/jobs/run.sh recovery TENANT APP
