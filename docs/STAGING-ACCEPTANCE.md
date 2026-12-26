@@ -42,3 +42,5 @@ The [Batch 2 checkpoint](BATCH-2.md) supersedes the earlier compilation and test
 ## Batch 3 baseline
 
 [Founder verification of Batch 2](BATCH-2.md#founder-verification-after-publication) closes the disposable PostgreSQL 17 and local socket gates for ca420de. Re-run both for the new candidate. Live staging and production remain on HOLD.
+
+See the [Batch 3 engineering case study](BATCH-3.md) for updated evidence, dependency gates and founder checks.
