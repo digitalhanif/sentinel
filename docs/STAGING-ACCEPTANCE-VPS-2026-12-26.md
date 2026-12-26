@@ -1,0 +1,22 @@
+# Sentinel staging VPS checkpoint · 2026-12-26
+
+**HOLD**. Follow-up to [the existing acceptance report](STAGING-ACCEPTANCE.md) at d87b3406c118c6335464b2f65a420892c3c46d0cc9434e78a91bb9abd38216ed. Retain the prior build, native migration with correction, TLS, quota, settlement, proxy, discovery, Firefox, unauthenticated route and local fixture evidence. No repeat runs or live changes during this inspection.
+
+## Direct observations
+
+- tmux present. Staging checkout HEAD is 27616cb3422d398a60b388022a5ee1f37a99137b032d62642282f370760103bb. The installed portal unit references the staging runtime and dist/portal/main.js. Entry file SHA-256 is 25dcd8e766685d42183eaf70c20f266ff12f4b40604169b1428771434c1c4449. Running build provenance and endpoint health remain unverified.
+- Portal cgroup populated, unfrozen, 11 tasks at observation, zero recorded OOM kills. Unit declares an unprivileged portal account, strict filesystem protection, private temporary directory and no new privileges. Restart on failure after 5 seconds. Ordered after network-online, Docker and Caddy. Only network-online is explicitly wanted in the inspected unit. No standard multi-user enablement link observed. Verify effective enablement and dependency readiness before restart.
+- Migration 016 in the checkout matches 6a69482edcf176bccef17e4107f200e1577cce2f058d364c0f2b82b758217438 after applying only the line 14 regex correction in memory. At d87b3406 the first COMMIT is line 54, line 55 is a stray closing fragment and lines 56–95 duplicate 15–54. The first transaction could commit before a later error. Do not replay on the existing database. Previous fixture results cannot establish clean application of this file.
+- Reference candidate SHA-256 fb051679ae3118e8745d0e7b3ccd6b35a3b426c88b1c27057bd434792ae1b5eb covers the corrected first 54 lines with LF endings and a final newline. Static comparison only. Compare against the protected correction and review differences. Validate a corrected candidate on an isolated empty database with stop-on-error, migrations 001–017 and db/verify/portal-login-regression.sql from 3290d1cd. No repository SQL changes in this checkpoint.
+- Migration 017 defines expiry-only pruning with a 1–500 bound. No scheduler invocation found in inspected readable system units, cron.d entries or portal TypeScript. Effective scheduling remains unknown.
+
+## Access and completion gates
+
+1. Managed user namespace denied listing browser-qa and run (0750 and 2770) and fixes (0700). Docker socket access denied (0660). Systemd bus returned operation not permitted. Separate scoped requests for portal status, filenames and filtered Sentinel container states all failed before execution during managed sandbox mount initialization (exit 101). No host psql in PATH. No permission changes attempted.
+2. With a functioning approved runner, read only portal status, enablement, restart count, socket metadata, correction hash, applied constraint and validation flag, migration status where available, cleanup schedule and last result. Use an existing read-only staging DB connection. Check stable addressing and service readiness without printing environment or secrets.
+3. Reuse existing Playwright 1.58.2 profile after verifying version, non-root sandbox, mounts, private networking and protected injection. Disable traces, screenshots and video. With authorization verify real password and TOTP, callback, usage page and API. Record sanitized outcomes only.
+4. Separately authorize disposable fixture changes. Verify expiry, suspension, membership loss and epoch revocation independently, with a second authorized tenant for isolation. Restore fixtures and remove test sessions. Stop on unexpected scope or missing cleanup controls.
+5. Obtain independent authorized peer success and unrelated-peer and external IPv4/IPv6 denial evidence through approved observers. Local connection failures cannot prove isolation.
+6. Before a separately approved portal-only recovery rehearsal, record baseline health, pin prior runtime/build and configuration, and verify separate backup availability. Restart only sentinel-staging-portal.service, verify readiness and rehearse return to the pinned state. Recheck portal and unrelated service health. No shared service, host, production or FCC changes.
+
+No live sign-in, fixture mutation, migration execution, network isolation verification or restart claimed. Keep acceptance open until these gates have evidence.
