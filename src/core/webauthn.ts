@@ -60,5 +60,5 @@ export async function verifyStepUp<R extends { id: string }, C extends Credentia
   } catch { return false; }
 }
 // RP ID and origin come from approved server configuration. Registration,
-// credential revocation, recovery, attestation policy and storage are separate
+// credential revocation and recovery use webauthn-lifecycle.ts. Attestation and storage are separate
 // flows. Synced passkeys do not establish exclusive hardware custody.

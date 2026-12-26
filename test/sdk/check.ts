@@ -13,3 +13,9 @@ export const collect = (allowed: boolean) =>
 export const authenticate = (response: AuthenticationResponseJSON, challengeId: string,
   scope: StepUpScope, store: CredentialStore<WebAuthnCredential>) =>
   verifyStepUp(response, challengeId, scope, store, options => verifyAuthenticationResponse(options));
+
+// Type-only compatibility gate. No registration or browser collection is run.
+import type { RegistrationResponseJSON, verifyRegistrationResponse } from "@simplewebauthn/server";
+import type { RegistrationVerifier } from "../../src/core/webauthn-lifecycle.js";
+type Compatible<T extends RegistrationVerifier<RegistrationResponseJSON>> = T;
+export type RegistrationCompatibility = Compatible<typeof verifyRegistrationResponse>;

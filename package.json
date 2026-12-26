@@ -10,6 +10,7 @@
     "test": "npm run build && node --test test/*.test.mjs",
     "test:postgres": "bash db/verify/disposable.sh",
     "check:sdk": "tsc --noEmit --strict --module NodeNext --target ES2022 test/sdk/check.ts",
+    "review:sdk": "bash test/sdk/review.sh",
     "start:portal": "node dist/portal/main.js"
   },
   "dependencies": {
