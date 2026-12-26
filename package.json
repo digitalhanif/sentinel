@@ -6,11 +6,16 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "start:portal": "node src/portal/main.ts"
+    "build": "tsc --module NodeNext --target ES2022 --strict --skipLibCheck --rootDir src --outDir dist src/portal/main.ts",
+    "start:portal": "node dist/portal/main.js"
   },
-  "imports": {},
   "dependencies": {
     "openid-client": "^6.8.1",
     "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "^5.9.3"
   }
 }
