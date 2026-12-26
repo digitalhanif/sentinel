@@ -13,6 +13,9 @@ GRANT INSERT ON sentinel.usage_request TO sentinel_usage_owner;
 GRANT UPDATE (status) ON sentinel.usage_request TO sentinel_usage_owner;
 CREATE POLICY usage_subscription_read ON sentinel.subscription FOR SELECT TO sentinel_usage_owner USING (true);
 CREATE POLICY usage_application_read ON sentinel.protected_application FOR SELECT TO sentinel_usage_owner USING (true);
+-- Make rows visible to locking SELECTs while rejecting actual row updates.
+CREATE POLICY usage_subscription_lock ON sentinel.subscription FOR UPDATE TO sentinel_usage_owner USING (true) WITH CHECK (false);
+CREATE POLICY usage_application_lock ON sentinel.protected_application FOR UPDATE TO sentinel_usage_owner USING (true) WITH CHECK (false);
 CREATE POLICY usage_plan_read ON sentinel.plan_version FOR SELECT TO sentinel_usage_owner USING (true);
 CREATE POLICY usage_period_read ON sentinel.usage_period FOR SELECT TO sentinel_usage_owner USING (true);
 CREATE POLICY usage_period_insert ON sentinel.usage_period FOR INSERT TO sentinel_usage_owner WITH CHECK (true);
