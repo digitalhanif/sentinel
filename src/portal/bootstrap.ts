@@ -42,7 +42,7 @@ export async function launchPortal(config: PortalConfig) {
       }
     }
     server = startPortal(config.socket, pools[1], pools[2], {
-      pool: pools[0], client, issuer: config.oidc.issuer.href.replace(/\/$/, ""),
+      pool: pools[0], client, issuer: client.issuer,
       callback: config.oidc.callback,
     });
     await new Promise<void>((resolve, reject) => {
