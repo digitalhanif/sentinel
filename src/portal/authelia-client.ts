@@ -3,7 +3,7 @@ import type { OidcClient } from "../core/oidc-login.js";
 
 export async function createAutheliaClient(options: {
   issuer: URL; callback: URL; clientId: string; secret: string; mfaAcr?: string;
-}): Promise<OidcClient> {
+}): Promise<OidcClient & { issuer: string }> {
   const { clientId, secret, mfaAcr } = options;
   const issuer = new URL(options.issuer.href);
   const callback = new URL(options.callback.href);
@@ -26,6 +26,7 @@ export async function createAutheliaClient(options: {
   }
 
   return {
+    issuer: metadata.issuer,
     authorizationUrl({ state, nonce, challenge }) {
       return oidc.buildAuthorizationUrl(config, {
         redirect_uri: callback.href, response_type: "code", scope: "openid",
