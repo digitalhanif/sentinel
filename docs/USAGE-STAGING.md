@@ -13,7 +13,7 @@ Apply migrations 001 through 011 in order to a disposable PostgreSQL database us
 | 7. Database wiring | postgres-usage.ts calls the three SQL functions with bound parameters. | Adapter saved |
 | 8. Provider dispatch | billable-check.ts dispatches only after a new reservation and preserves uncertain outcomes. | Service flow saved |
 | 9. Analytics | usage-accounting.ts keeps authoritative totals separate from optional OpenSearch trends. | Adapter contract saved |
-| 10. Staging acceptance | Run the checks below with the actual service roles and two database connections. | Pending execution |
+| 10. Staging acceptance | Run the checks below with the actual service roles and two database connections. | Embedded SQL checks passed; native concurrency pending |
 
 ## Acceptance
 
@@ -26,3 +26,7 @@ Apply migrations 001 through 011 in order to a disposable PostgreSQL database us
 - Verify analytics with OpenSearch unavailable. PostgreSQL totals must remain authoritative and trends are unavailable.
 
 Staging still needs real service identities and pools, application route integration, Enterprise custom allowance support, and reconciler wiring. The current calendar-month partition is UTC. Billing-cycle or proration changes require a product decision before billing activation.
+
+## Recorded local acceptance
+
+Migrations 001–011 and the transactional statements in db/verify/usage-acceptance.sql passed in a fresh local PGlite PostgreSQL instance. The runner submitted SQL directly and omitted psql client directives. This verifies the role checks and sequential accounting assertions in that script. The combined psql runner and simultaneous independent-connection test still require disposable native PostgreSQL staging. No production or VPS database was used.
