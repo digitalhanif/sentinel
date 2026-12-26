@@ -30,3 +30,9 @@ Staging still needs real service identities and pools, application route integra
 ## Recorded local acceptance
 
 Migrations 001–011 and the transactional statements in db/verify/usage-acceptance.sql passed in a fresh local PGlite PostgreSQL instance. The runner submitted SQL directly and omitted psql client directives. This verifies the role checks and sequential accounting assertions in that script. The combined psql runner and simultaneous independent-connection test still require disposable native PostgreSQL staging. No production or VPS database was used.
+
+## Continuation through 019
+
+Use scopedCheck with identity-derived scope, postgresUsageStore and trusted server-selected units. The provider and billing contracts remain unselected. No public charging endpoint is enabled. Migration 011 already reads checks from a versioned plan. An approved custom Enterprise allocation can use a separate immutable plan version with a positive checks value. The default empty version stays closed. Existing months are never repriced by reopening. Cancellation, proration, refunds and overage decisions remain open.
+
+Migration 019 provides a single scoped recovery call for the reconciler. It joins confirmed receipts before limiting work to 25, so older missing receipts cannot occupy the entire batch. The pending index supports scoped age ordering. Receipt keys bind all four request fields. The existing finish function serializes on subscription and updates the ledger atomically. Missing evidence stays held. Review query plans with a large unmatched backlog and measure per-tenant lock waits. No native performance claim is made. See [current gates](STAGING-ACCEPTANCE.md#administrator-checklist).
