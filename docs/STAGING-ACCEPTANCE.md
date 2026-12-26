@@ -38,3 +38,7 @@ The approved baseline and threat model remain in PRODUCT-SCOPE.md and THREAT-MOD
 ## Batch 2 update
 
 The [Batch 2 checkpoint](BATCH-2.md) supersedes the earlier compilation and test counts. All src modules compile with strict checking. The two optional SDKs remain uninstalled. Use the disposable runner before requesting native acceptance. The administrator checklist above remains open.
+
+## Batch 3 baseline
+
+[Founder verification of Batch 2](BATCH-2.md#founder-verification-after-publication) closes the disposable PostgreSQL 17 and local socket gates for ca420de. Re-run both for the new candidate. Live staging and production remain on HOLD.

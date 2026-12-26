@@ -2,7 +2,7 @@
 set -euo pipefail
 # No externally supplied connection target. Discard all inherited libpq settings.
 if [[ ${1:-} != --clean ]]; then
-  exec env -i PATH="$PATH" LC_ALL=C bash "$0" --clean
+  exec env -i PATH="$PATH" LANG=C LC_ALL=C bash "$0" --clean
 fi
 # Also clear libpq variables if invoked directly with the internal flag.
 for name in ${!PG@}; do unset "$name"; done
@@ -14,7 +14,9 @@ done
 [[ $EUID != 0 ]] || { echo 'Run as an unprivileged user' >&2; exit 2; }
 umask 077
 root=$(mktemp -d /tmp/sentinel-pg.XXXXXXXX)
-export HOME=$root PGPASSFILE=/dev/null PGSERVICEFILE="$root/services"
+export HOME=$root PGPASSFILE="$root/pgpass" PGSERVICEFILE="$root/services"
+: > "$PGPASSFILE"
+chmod 600 "$PGPASSFILE"
 cleanup() {
   if [[ -f $root/data/postmaster.pid ]]; then
     pg_ctl -D "$root/data" -m fast -w stop || return 1
@@ -23,7 +25,7 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 1' INT TERM
-initdb -D "$root/data" --no-locale -E UTF8 -U fixture_admin --auth-local=trust --auth-host=reject >/dev/null
+initdb -D "$root/data" --locale=C --text-search-config=english -E UTF8 -U fixture_admin --auth-local=trust --auth-host=reject >/dev/null
 pg_ctl -D "$root/data" -l "$root/log" -o "-c listen_addresses='' -p 5432 -k $root -c unix_socket_permissions=0700" -w start
 db=sentinel_usage_test_batch2
 admin=(-h "$root" -U fixture_admin)
